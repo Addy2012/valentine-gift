@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
-const HER_NAME = "Ananya"; // 👈 CHANGE THIS
+const HER_NAME = "Priyanka"; // 👈 CHANGE THIS
 
 export default function AskPage() {
     const navigate = useNavigate();
