@@ -1,38 +1,307 @@
-.App {
-  text-align: center;
+/* =========================
+   ROOT VARIABLES (Music + Layout)
+========================= */
+:root {
+  --beat-scale: 1;
+  --beat-glow: 10px;
+
+  --bg-1: #ffd6e0;
+  --bg-2: #ff9a9e;
+
+  /* Panda alignment */
+  --panda-width: 260px;
+  --panda-half-width: calc(var(--panda-width) / 2);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* =========================
+   GLOBAL
+========================= */
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", cursive;
+  overflow-x: hidden;
+  background: #ff9a9e;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* =========================
+   ASK PAGE
+========================= */
+.ask-container {
+  height: 100vh;
+  background: linear-gradient(135deg, #ff5f7e, #ff9a9e);
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  align-items: center;
+  text-align: center;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.ask-container h1 {
+  font-size: 36px;
+  margin-bottom: 24px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.buttons {
+  margin-top: 20px;
+  position: relative;
+}
+
+.ask-container button {
+  padding: 14px 36px;
+  font-size: 20px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  margin: 12px;
+}
+
+.ask-container .yes-btn {
+  background-color: #ffe066;
+  color: #c2185b;
+}
+
+.ask-container .no-btn {
+  background-color: white;
+  color: #555;
+  transition: transform 0.25s ease;
+}
+
+/* =========================
+   LOCK SCREEN
+========================= */
+.lock-sub {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.lock-input {
+  padding: 12px 18px;
+  font-size: 18px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  text-align: center;
+  margin-bottom: 16px;
+  width: 260px;
+  max-width: 80%;
+}
+
+.lock-error {
+  margin-top: 12px;
+  font-size: 16px;
+  color: #ffe6eb;
+}
+
+/* =========================
+   YES PAGE
+========================= */
+.yes-container {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, var(--bg-1), var(--bg-2));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 40px;
+  color: #b1124d;
+  position: relative;
+  overflow: hidden;
+  transition: background 1.8s ease-in-out;
+}
+
+/* =========================
+   PANDA (Beat Reactive)
+========================= */
+.panda {
+  width: var(--panda-width);
+  margin-top: 20px;
+  z-index: 5;
+  animation: pandaBeat 0.6s infinite;
+}
+
+@keyframes pandaBeat {
+  0% {
+    transform: scale(1);
   }
-  to {
-    transform: rotate(360deg);
+
+  50% {
+    transform: scale(calc(1 + (var(--beat-scale) - 1) * 0.35));
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   EFFECTS LAYER
+========================= */
+.effects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Common for hearts & sparkles */
+.heart,
+.sparkle {
+  position: absolute;
+  bottom: 10%;
+  opacity: 0;
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+}
+
+/* =========================
+   LEFT / RIGHT SPAWN (Aligned to Panda)
+========================= */
+.heart.left,
+.sparkle.left {
+  left: calc(50% - var(--panda-half-width));
+  transform: translateX(-50%);
+}
+
+.heart.right,
+.sparkle.right {
+  left: calc(50% + var(--panda-half-width));
+  transform: translateX(-50%);
+}
+
+/* =========================
+   HEARTS
+========================= */
+.heart {
+  font-size: 22px;
+  animation-name: risePulse;
+  animation-duration: 7s;
+  transform: scale(var(--beat-scale));
+  filter: drop-shadow(0 0 var(--beat-glow) rgba(255, 120, 150, 0.9));
+}
+
+/* Color variants */
+.heart:nth-child(1n) {
+  color: #ff4d6d;
+}
+
+.heart:nth-child(2n) {
+  color: #ff758f;
+}
+
+.heart:nth-child(3n) {
+  color: #ff8fab;
+}
+
+.heart:nth-child(4n) {
+  color: #ffc2d1;
+}
+
+/* =========================
+   SPARKLES
+========================= */
+.sparkle {
+  font-size: 16px;
+  color: #fff4cc;
+  animation-name: riseSparkle;
+  animation-duration: 5s;
+  filter: drop-shadow(0 0 calc(var(--beat-glow) * 0.7) #fff4cc);
+}
+
+/* =========================
+   STAGGERED TIMING
+========================= */
+.heart:nth-child(odd) {
+  animation-delay: 0s;
+}
+
+.heart:nth-child(even) {
+  animation-delay: 1.8s;
+}
+
+.sparkle:nth-child(odd) {
+  animation-delay: 0.6s;
+}
+
+.sparkle:nth-child(even) {
+  animation-delay: 2.2s;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes risePulse {
+  0% {
+    transform: translate(-50%, 0) scale(0.7);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  40% {
+    transform: translate(-50%, -40vh) scale(1.1);
+  }
+
+  60% {
+    transform: translate(-50%, -70vh) scale(0.95);
+  }
+
+  80% {
+    transform: translate(-50%, -100vh) scale(calc(1 + (var(--beat-scale) - 1) * 0.4));
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translate(-50%, -120vh) scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes riseSparkle {
+  0% {
+    transform: translate(-50%, 0) scale(0.5);
+    opacity: 0;
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -120vh) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   MOBILE POLISH
+========================= */
+@media (max-width: 600px) {
+  :root {
+    --panda-width: 85vw;
+    --panda-half-width: 42.5vw;
+  }
+
+  .ask-container h1 {
+    font-size: 26px;
+    padding: 0 16px;
+  }
+
+  .ask-container button {
+    width: 90%;
+    max-width: 320px;
+    font-size: 18px;
+  }
+
+  .heart {
+    font-size: 20px;
+    will-change: transform, opacity;
+  }
+
+  .sparkle {
+    font-size: 14px;
+    will-change: transform, opacity;
   }
 }
